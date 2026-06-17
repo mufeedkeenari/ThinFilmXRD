@@ -1,0 +1,6 @@
+sample_id: "STO_substrate_test"
+instrument: "Rigaku_SmartLab"
+xray_source: "Cu_K_alpha"
+wavelength_angstrom: 1.5406
+scan_type: "theta_2theta"
+notes: "Standard reference scan for portfolio demonstration"
