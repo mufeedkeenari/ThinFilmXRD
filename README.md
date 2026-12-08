@@ -63,3 +63,11 @@ python -m pytest -q
 ```
 
 Tests cover the original parser, real CLI entry point, known peak profiles with sloping background, Bragg-law strain, and a finite stack of planes with independently calculated diffraction intensity.
+
+## License
+
+The repository owner's original software and documentation are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Use of that material outside the permitted purposes requires separate permission from the owner.
+
+Copies previously distributed under the [BSD-2-Clause license](licenses/BSD-2-Clause.txt) retain those terms. [Previous revision](https://github.com/mufeedkeenari/ThinFilmXRD/tree/5a6a4e11286fccf12631ecbf40a1e7c69b463d27)
+
+The InAs measurements and acquisition settings come from the xrayutilities example and retain their source terms. [Upstream example](https://github.com/dkriegner/xrayutilities/tree/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples)
