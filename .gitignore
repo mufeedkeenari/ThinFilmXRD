@@ -21,3 +21,8 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+# Local Python runs and optional measured example download
+__pycache__/
+.pytest_cache/
+.venv/
+/inas.ras.bz2
