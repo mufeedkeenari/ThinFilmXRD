@@ -25,7 +25,7 @@ The routine locates a bracketed intensity minimum within each selected window, r
 
 ## Measured example
 
-The xrayutilities InAs(004) scan contains diffraction from an (In,Mn)As film on an InAs substrate. Run this example from the repository root. The script verifies the compressed measurement against its pinned SHA-256 and applies the original example's +0.035° correction to the measured 2θ. [Upstream measurement](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2) · [Upstream model and acquisition settings](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/simpack_xrd_InAs_fitting.py)
+The xrayutilities InAs(002) and InAs(004) scans contain diffraction from an (In,Mn)As film on an InAs substrate. Run this example from the repository root. The script verifies the compressed measurement against its pinned SHA-256 and applies the original example's +0.035° correction to the measured 2θ. [Upstream measurement](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2) · [Upstream model and acquisition settings](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/simpack_xrd_InAs_fitting.py)
 
 ```shell
 curl.exe -fL https://raw.githubusercontent.com/dkriegner/xrayutilities/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2 -o inas.ras.bz2
@@ -33,6 +33,27 @@ python -m examples.inas_measured inas.ras.bz2
 ```
 
 On macOS or Linux use `curl` in place of `curl.exe`. The 2,501-point trace gives a substrate-dominated center of 61.15852° and a corresponding normal repeat of 6.05663 Å. The upstream model uses 6.057 Å for the substrate. Five low-angle film minima give **25.30 nm coherent thickness**, with a regression-only standard error of 0.36 nm and R² = 0.99940. The upstream example describes the film as approximately 25 nm and initializes its model at 25.4 nm. This result checks consistency with that description. Independent thickness metrology is unavailable in the cited example. The archived result includes the five refined minima, their assigned orders and the fit residuals. [Measured run JSON](reports/inas_004.json)
+
+### Cross-check on the (002) reflection
+
+The first scan in the same RAS file records 1,501 points around (002). Its low- and high-angle tails provide two sets of consecutive minima on the same specimen. Each tail is fitted separately with its own intercept and relative indices. Offsetting all indices on one tail changes only its intercept. The comparison uses the periods to estimate coherent thickness and makes no absolute-order or film-strain assignment.
+
+| Reflection and tail | Minima | Coherent thickness (nm) | Regression SE (nm) |
+| --- | ---: | ---: | ---: |
+| (002) low angle | 6 | 25.297 | 0.438 |
+| (002) high angle | 4 | 26.332 | 0.685 |
+| (004) low angle | 5 | 25.296 | 0.358 |
+
+Changing the (002) search half-width from 0.055° to 0.040° or 0.070° retained all ten refined positions. The two low-angle results agree closely, while changing sides on (002) shifts the estimate by 1.035 nm, larger than either individual regression standard error. These are measurements on one specimen. The side dependence shows a source of variation beyond scatter around each fitted line. [Full comparison, minima and residuals](reports/inas_002_004.json)
+
+![Measured (002) and (004) traces with selected low-angle and high-angle minima marked](reports/inas_002_004.png)
+
+Rebuild the figure from the verified source scan with the optional plotting dependency:
+
+```shell
+python -m pip install matplotlib
+python -m examples.inas_measured inas.ras.bz2 --plot reports/inas_002_004.png
+```
 
 ## Tests
 

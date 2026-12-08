@@ -1,0 +1,202 @@
+{
+  "source_url": "https://raw.githubusercontent.com/dkriegner/xrayutilities/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2",
+  "source_sha256": "068aa5d35432a1a945bb0b087d552941202fb801b24c06fb4e12d640cf8bec37",
+  "scan_points": 2501,
+  "wavelength_angstrom": 1.5405929,
+  "added_two_theta_offset_deg": 0.035,
+  "substrate_dominated_peak": {
+    "amplitude": 543613703.2543384,
+    "center": 61.15851697520594,
+    "sigma": 0.005223380617762374,
+    "fraction": 0.39376372320670805,
+    "errors": [
+      11633745.478229912,
+      8.361459322261888e-05,
+      0.00012052405627844034,
+      0.11219535508943464
+    ],
+    "background": "constant",
+    "guess_center_deg": 61.159,
+    "half_window_deg": 0.03,
+    "background_at_guess": -2669174.060173788,
+    "background_slope_per_deg": 0.0,
+    "fwhm_deg": 0.011670123712562541,
+    "rmse": 7280382.686682736,
+    "points": 15,
+    "window_bounds_deg": [
+      61.13099999999999,
+      61.187
+    ]
+  },
+  "substrate_spacing": {
+    "d_angstrom": 1.5141563742059765,
+    "reflection_l": 4,
+    "normal_repeat_angstrom": 6.056625496823906
+  },
+  "film_laue_minima": {
+    "coherent_thickness_nm": 25.295981309024103,
+    "thickness_fit_stderr_nm": 0.3575230522791875,
+    "delta_qz_per_angstrom": 0.024838669946906224,
+    "intercept_qz_per_angstrom": 4.14616461472356,
+    "orders": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "minima_two_theta_deg": [
+      59.07576595237519,
+      59.490063965425705,
+      59.915458665305316,
+      60.27881016025033,
+      60.69488726742626
+    ],
+    "approx_minima_two_theta_deg": [
+      59.09,
+      59.48,
+      59.9,
+      60.28,
+      60.7
+    ],
+    "search_half_width_deg": 0.055,
+    "qz_per_angstrom": [
+      4.0213135459318465,
+      4.046944828986835,
+      4.073207581947374,
+      4.095595514776717,
+      4.121181552771437
+    ],
+    "residuals_qz_per_angstrom": [
+      -0.0006577190571821351,
+      0.00013489405089971152,
+      0.0015589770645327433,
+      -0.0008917600530306616,
+      -0.0001443920052169624
+    ],
+    "r_squared": 0.999401083736967
+  },
+  "approx_minima_deg": [
+    59.09,
+    59.48,
+    59.9,
+    60.28,
+    60.7
+  ],
+  "search_half_width_deg": 0.055,
+  "cross_check_002": {
+    "scan_points": 1501,
+    "indexing": "Relative consecutive indices with a separate intercept on each tail. Absolute orders are unassigned.",
+    "high_minus_low_thickness_nm": 1.0352645291405906,
+    "low_angle": {
+      "coherent_thickness_nm": 25.29717193977594,
+      "thickness_fit_stderr_nm": 0.43788767652650284,
+      "delta_qz_per_angstrom": 0.024837500895901476,
+      "minima_two_theta_deg": [
+        27.192250675,
+        27.618893213062226,
+        27.9584430400863,
+        28.31562664913362,
+        28.658927269024606,
+        29.01472190125127
+      ],
+      "approx_minima_two_theta_deg": [
+        27.195,
+        27.595,
+        27.959,
+        28.295,
+        28.659,
+        29.003
+      ],
+      "search_half_width_deg": 0.055,
+      "qz_per_angstrom": [
+        1.9174805704594344,
+        1.946985383136348,
+        1.9704479610671781,
+        1.9951103412646982,
+        2.018795880047841,
+        2.043324302544345
+      ],
+      "residuals_qz_per_angstrom": [
+        -0.0024497503874528204,
+        0.0022175613935592198,
+        0.0008426384284879185,
+        0.0006675177301065371,
+        -0.00048444438265199397,
+        -0.0007935227820498048
+      ],
+      "r_squared": 0.9988029251741781,
+      "relative_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "relative_index_intercept_qz_per_angstrom": 1.8950928199509858,
+      "window_sensitivity": [
+        {
+          "search_half_width_deg": 0.04,
+          "coherent_thickness_nm": 25.29717193977594,
+          "same_refined_minima": true
+        },
+        {
+          "search_half_width_deg": 0.07,
+          "coherent_thickness_nm": 25.29717193977594,
+          "same_refined_minima": true
+        }
+      ]
+    },
+    "high_angle": {
+      "coherent_thickness_nm": 26.33243646891653,
+      "thickness_fit_stderr_nm": 0.6848862726618454,
+      "delta_qz_per_angstrom": 0.02386101003071408,
+      "minima_two_theta_deg": [
+        30.82692447347666,
+        31.20291455372264,
+        31.55183856360505,
+        31.871159177488565
+      ],
+      "approx_minima_two_theta_deg": [
+        30.823,
+        31.175,
+        31.535,
+        31.883
+      ],
+      "search_half_width_deg": 0.055,
+      "qz_per_angstrom": [
+        2.167946565344635,
+        2.193735913641707,
+        2.217647664170165,
+        2.239512681937529
+      ],
+      "residuals_qz_per_angstrom": [
+        -0.000972625882803245,
+        0.0009557123835548104,
+        0.0010064528812988027,
+        -0.0009895393820512355
+      ],
+      "r_squared": 0.99864886842564,
+      "relative_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "relative_index_intercept_qz_per_angstrom": 2.145058181196724,
+      "window_sensitivity": [
+        {
+          "search_half_width_deg": 0.04,
+          "coherent_thickness_nm": 26.33243646891653,
+          "same_refined_minima": true
+        },
+        {
+          "search_half_width_deg": 0.07,
+          "coherent_thickness_nm": 26.33243646891653,
+          "same_refined_minima": true
+        }
+      ]
+    }
+  }
+}
