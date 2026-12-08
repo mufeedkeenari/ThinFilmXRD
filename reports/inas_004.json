@@ -1,0 +1,87 @@
+{
+  "source_url": "https://raw.githubusercontent.com/dkriegner/xrayutilities/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2",
+  "source_sha256": "068aa5d35432a1a945bb0b087d552941202fb801b24c06fb4e12d640cf8bec37",
+  "scan_points": 2501,
+  "wavelength_angstrom": 1.5405929,
+  "added_two_theta_offset_deg": 0.035,
+  "substrate_dominated_peak": {
+    "amplitude": 543613703.2543384,
+    "center": 61.15851697520594,
+    "sigma": 0.005223380617762374,
+    "fraction": 0.39376372320670805,
+    "errors": [
+      11633745.478229912,
+      8.361459322261888e-05,
+      0.00012052405627844034,
+      0.11219535508943464
+    ],
+    "background": "constant",
+    "guess_center_deg": 61.159,
+    "half_window_deg": 0.03,
+    "background_at_guess": -2669174.060173788,
+    "background_slope_per_deg": 0.0,
+    "fwhm_deg": 0.011670123712562541,
+    "rmse": 7280382.686682736,
+    "points": 15,
+    "window_bounds_deg": [
+      61.13099999999999,
+      61.187
+    ]
+  },
+  "substrate_spacing": {
+    "d_angstrom": 1.5141563742059765,
+    "reflection_l": 4,
+    "normal_repeat_angstrom": 6.056625496823906
+  },
+  "film_laue_minima": {
+    "coherent_thickness_nm": 25.295981309024103,
+    "thickness_fit_stderr_nm": 0.3575230522791875,
+    "delta_qz_per_angstrom": 0.024838669946906224,
+    "intercept_qz_per_angstrom": 4.14616461472356,
+    "orders": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "minima_two_theta_deg": [
+      59.07576595237519,
+      59.490063965425705,
+      59.915458665305316,
+      60.27881016025033,
+      60.69488726742626
+    ],
+    "approx_minima_two_theta_deg": [
+      59.09,
+      59.48,
+      59.9,
+      60.28,
+      60.7
+    ],
+    "search_half_width_deg": 0.055,
+    "qz_per_angstrom": [
+      4.0213135459318465,
+      4.046944828986835,
+      4.073207581947374,
+      4.095595514776717,
+      4.121181552771437
+    ],
+    "residuals_qz_per_angstrom": [
+      -0.0006577190571821351,
+      0.00013489405089971152,
+      0.0015589770645327433,
+      -0.0008917600530306616,
+      -0.0001443920052169624
+    ],
+    "r_squared": 0.999401083736967
+  },
+  "approx_minima_deg": [
+    59.09,
+    59.48,
+    59.9,
+    60.28,
+    60.7
+  ],
+  "search_half_width_deg": 0.055
+}

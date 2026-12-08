@@ -1,45 +1,44 @@
-# ThinFilmXRD 
+# ThinFilmXRD
 
-**A Python-driven materials informatics pipeline for automated thin-film X-ray diffraction (XRD) characterization.**
+Quantify isolated peaks and indexed Laue minima in symmetric thin-film θ–2θ scans. The input is a two-column CSV in degrees of 2θ and intensity, paired with a YAML metadata file. The wavelength is in ångströms.
 
-ThinFilmXRD provides a robust, reproducible data structure and mathematical fitting engine to extract physical parameters (lattice constants, strain, and thickness via Laue fringes) from experimental XRD and XRR data. It is built to bridge the gap between raw instrument output and machine-learning-ready datasets.
+## Run a peak analysis
 
-## Features (v0.1)
-* **Strict Data Ingestion:** Decouples raw instrument data (CSV) from experimental metadata (YAML) using validated Python dataclasses.
-* **Pseudo-Voigt Peak Fitting:** Isolated single-peak fitting via `scipy.optimize` with bounded physics constraints for lattice and strain extraction.
-* **Automated Testing:** Calibrated using `pytest` to ensure mathematical and structural reproducibility.
+From a clone of this repository, using Python 3.10 or newer:
 
-## Installation
-
-Clone the repository and install the dependencies in a standard virtual environment:
-
-```bash
-git clone [https://github.com/mufeedkeenari/ThinFilmXRD.git](https://github.com/mufeedkeenari/ThinFilmXRD.git)
-cd ThinFilmXRD
-python -m venv .venv
-
-# Activate the environment
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt # (or pip install numpy scipy pyyaml)
+```shell
+python -m pip install -r requirements.txt
+python -m src.analyze examples/data/sample_data.csv examples/data/sample_metadata.yaml --center 46.5 --window 0.5 --reflection-l 2
 ```
 
-## Quick Start
+The command writes JSON with input hashes, peak parameters, observed FWHM, fit residual RMS, and Bragg spacing. The 11-point bundled demonstration gives a center of 46.50879° and a spacing of 1.95104 Å. Assigning the reflection as (002) gives a normal repeat of 3.90209 Å. The example metadata describes a substrate demonstration and supplies no independent film-strain or thickness reference.
 
-A comprehensive visual demonstration is available in the `examples/demonstration.ipynb` notebook. For programmatic use:
+The CLI uses a constant background by default. Use `--background linear` when the local baseline slopes. The original `fit_single_peak(scan, guess_center, window)` API and [notebook](examples/demonstration.ipynb) retain the zero-background default. The profile combines a Gaussian and Lorentzian with a shared scale. The reported `fwhm_deg` solves the half-height of the combined profile above background. Covariance errors assume unweighted residuals and omit instrument calibration, wavelength error and model uncertainty.
 
-```python
-from src.io.parser import load_xrd_data
-from src.analysis.fitting import fit_single_peak
+The metadata must have `scan_type: theta_2theta` and a positive `wavelength_angstrom`. The reported plane spacing is λ/(2 sin θ). For an explicitly assigned (00l), the (001) normal repeat equals l times that spacing. Identifying this repeat with a crystallographic c axis requires c perpendicular to (001). Supply a stress-free (001) normal repeat of the same material with `--reference-repeat-angstrom` to compute out-of-plane strain in percent. A substrate peak, an unindexed peak or an unresolved film/substrate doublet cannot establish film strain.
 
-# 1. Load the scan and metadata
-scan = load_xrd_data("data.csv", "metadata.yaml")
+## Estimate coherent film thickness from indexed minima
 
-# 2. Extract physics via constrained optimization
-results = fit_single_peak(scan, guess_center=46.5, window=0.5)
+Select well-resolved Laue minima belonging to one film reflection. Provide a second CSV with columns `order,approx_two_theta_deg`. Orders increase with angle, with the central Bragg maximum at zero and the nearest minima at −1 and +1. Missing orders are allowed when their indices are known. Give at least three nonzero orders. Add `--fringes minima.csv --fringe-window 0.055` to the peak command, choosing a half-width in degrees appropriate to the scan. The bundled 11-point example has no identified fringes.
 
-print(f"Lattice Peak Center: {results['center']:.4f}°")
+The routine locates a bracketed intensity minimum within each selected window, refines it locally with three measured points, and regresses qz = 4π sin θ / λ against order. The coherent thickness is 2π divided by the fitted slope. Inspect the returned positions, residuals and R². The slope standard error only represents scatter around the fitted period. Fringe indexing, substrate interference, thickness distributions and angle calibration can all affect the estimate. Specular XRR Kiessig fringes require a separate reflectivity treatment. [Laue oscillation analysis in thin films](https://doi.org/10.1515/znb-2022-0020)
+
+## Measured example
+
+The xrayutilities InAs(004) scan contains diffraction from an (In,Mn)As film on an InAs substrate. Run this example from the repository root. The script verifies the compressed measurement against its pinned SHA-256 and applies the original example's +0.035° correction to the measured 2θ. [Upstream measurement](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2) · [Upstream model and acquisition settings](https://github.com/dkriegner/xrayutilities/blob/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/simpack_xrd_InAs_fitting.py)
+
+```shell
+curl.exe -fL https://raw.githubusercontent.com/dkriegner/xrayutilities/deff08fbe98d5995513757b7a6d57cffe21b9a3f/examples/data/inas_layer_radial_002_004.ras.bz2 -o inas.ras.bz2
+python -m examples.inas_measured inas.ras.bz2
 ```
+
+On macOS or Linux use `curl` in place of `curl.exe`. The 2,501-point trace gives a substrate-dominated center of 61.15852° and a corresponding normal repeat of 6.05663 Å. The upstream model uses 6.057 Å for the substrate. Five low-angle film minima give **25.30 nm coherent thickness**, with a regression-only standard error of 0.36 nm and R² = 0.99940. The upstream example describes the film as approximately 25 nm and initializes its model at 25.4 nm. This result checks consistency with that description. Independent thickness metrology is unavailable in the cited example. The archived result includes the five refined minima, their assigned orders and the fit residuals. [Measured run JSON](reports/inas_004.json)
+
+## Tests
+
+```shell
+python -m pip install pytest
+python -m pytest -q
+```
+
+Tests cover the original parser, real CLI entry point, known peak profiles with sloping background, Bragg-law strain, and a finite stack of planes with independently calculated diffraction intensity.
