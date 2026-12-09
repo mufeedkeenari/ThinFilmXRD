@@ -1,6 +1,8 @@
 # ThinFilmXRD
 
-Quantify isolated peaks and indexed Laue minima in symmetric thin-film θ–2θ scans. The input is a two-column CSV in degrees of 2θ and intensity, paired with a YAML metadata file. The wavelength is in ångströms.
+I use ThinFilmXRD to fit diffraction peaks and estimate coherent film thickness from Laue fringes. On one (In,Mn)As film, the low-angle fringes of (002) and (004) both give **25.30 nm**. Move to the high-angle side of (002) on the same specimen and the estimate becomes **26.33 nm**. The difference is larger than the regression error on either fit. [Fringe positions and fit residuals](reports/inas_002_004.json)
+
+The input is a two-column CSV with 2θ in degrees and measured intensity, plus a YAML file with the wavelength in ångströms.
 
 ## Run a peak analysis
 
